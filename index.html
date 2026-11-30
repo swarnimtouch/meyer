@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Doctor Registration | Meyer Vitabiotics</title>
+
+  <!-- Google Fonts matching Logo Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <main class="register-card">
+      <!-- Centered Logo & Title Header -->
+      <header class="form-header">
+        <div class="logo-box">
+          <img
+            src="logo.png"
+            alt="Meyer Vitabiotics"
+            class="logo-img"
+            onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';"
+          />
+          <div id="brandFallback" class="brand-lockup" style="display: none;">
+            <span class="brand-omega">Ω</span>
+            <span class="brand-meyer">MEYER</span>
+            <span class="brand-divider"></span>
+            <span class="brand-sub">VITABIOTICS</span>
+          </div>
+        </div>
+
+        <div class="header-title-group">
+          <h1>Doctor Registration</h1>
+          <p>Complete your clinical profile below</p>
+        </div>
+      </header>
+
+      <!-- Single-Column Registration Form -->
+      <form id="doctorRegisterForm" novalidate>
+        <div class="form-list">
+          <!-- 1. Doctor Name -->
+          <div class="form-group">
+            <label for="doctor_name">Doctor Name <span class="req">*</span></label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="doctor_name"
+                name="doctor_name"
+                class="form-control"
+                placeholder="Dr. Full Name"
+                autocomplete="name"
+              />
+              <i class="fa-solid fa-user-doctor field-icon"></i>
+            </div>
+            <div class="error-slot"></div>
+          </div>
+
+          <!-- 2. Degree -->
+          <div class="form-group">
+            <label for="degree">Degree <span class="req">*</span></label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="degree"
+                name="degree"
+                class="form-control"
+                placeholder="e.g. MBBS, MD, MS"
+              />
+              <i class="fa-solid fa-graduation-cap field-icon"></i>
+            </div>
+            <div class="error-slot"></div>
+          </div>
+
+          <!-- 3. Mobile Number -->
+          <div class="form-group">
+            <label for="mobile_number">Mobile Number <span class="req">*</span></label>
+            <div class="input-wrapper">
+              <input
+                type="tel"
+                id="mobile_number"
+                name="mobile_number"
+                class="form-control"
+                placeholder="10-digit mobile number"
+                maxlength="10"
+                inputmode="numeric"
+              />
+              <i class="fa-solid fa-phone field-icon"></i>
+            </div>
+            <div class="error-slot"></div>
+          </div>
+
+          <!-- 4. Doctor Email ID -->
+          <div class="form-group">
+            <label for="doctor_email">Doctor Email ID <span class="req">*</span></label>
+            <div class="input-wrapper">
+              <input
+                type="email"
+                id="doctor_email"
+                name="doctor_email"
+                class="form-control"
+                placeholder="doctor@hospital.com"
+                autocomplete="email"
+              />
+              <i class="fa-solid fa-envelope field-icon"></i>
+            </div>
+            <div class="error-slot"></div>
+          </div>
+
+          <!-- 5. State -->
+          <div class="form-group">
+            <label for="state">State <span class="req">*</span></label>
+            <div class="input-wrapper">
+              <select id="state" name="state" class="form-control">
+                <option value="">Select State</option>
+              </select>
+              <i class="fa-solid fa-map-location-dot field-icon"></i>
+            </div>
+            <div class="error-slot"></div>
+          </div>
+
+          <!-- 6. City -->
+          <div class="form-group">
+            <label for="city">City <span class="req">*</span></label>
+            <div class="input-wrapper">
+              <select id="city" name="city" class="form-control" disabled>
+                <option value="">Select City</option>
+              </select>
+              <i class="fa-solid fa-city field-icon"></i>
+            </div>
+            <div class="error-slot"></div>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" class="btn-submit">
+            <span>Register Doctor Profile</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <div class="footer-note">
+            <i class="fa-solid fa-lock"></i> Your credentials are encrypted and strictly confidential.
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="success-banner" id="successModal">
+    <div class="success-modal">
+      <div class="success-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3>Registration Successful!</h3>
+      <p id="successSummary">
+        Thank you for registering with <strong>Meyer Vitabiotics</strong>. Our medical team will verify your details shortly.
+      </p>
+      <button type="button" class="btn-close-modal" id="closeModalBtn">Done</button>
+    </div>
+  </div>
+
+  <!-- jQuery & jQuery Validation Plugin -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>

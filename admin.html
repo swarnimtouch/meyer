@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Admin Dashboard | Meyer Vitabiotics</title>
+
+  <!-- Google Fonts matching Logo Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- jQuery DataTables & Responsive Extension CSS -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css" />
+
+  <!-- Shared Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Fixed Left Admin Sidebar (Only 2 Tabs + Logout) -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <img
+            src="logo.png"
+            alt="Meyer Vitabiotics"
+            class="logo-img"
+            onerror="this.style.display='none'; document.getElementById('adminBrandFallback').style.display='flex';"
+          />
+          <div id="adminBrandFallback" class="brand-lockup" style="display: none;">
+            <span class="brand-omega">Ω</span>
+            <span class="brand-meyer">MEYER</span>
+            <span class="brand-divider"></span>
+            <span class="brand-sub">VITABIOTICS</span>
+          </div>
+          <span class="admin-badge">Admin Portal</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button type="button" class="nav-item active" data-tab="userListTab">
+            <i class="fa-solid fa-users"></i>
+            <span>User List</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="caseResponsesTab">
+            <i class="fa-solid fa-table-list"></i>
+            <span>Case Responses</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn-logout" id="logoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Admin Content Area -->
+    <div class="admin-main">
+      <!-- Top Bar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1 id="topbarTitle">Registered Doctors List</h1>
+            <p id="topbarSubtitle">Overview of all doctors registered on the portal</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn-export-excel" id="exportExcelBtn" style="display: none;">
+            <i class="fa-solid fa-file-excel"></i>
+            <span>Export Excel</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Count Cards -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon red">
+            <i class="fa-solid fa-user-doctor"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Registered Doctors</span>
+            <h2 class="stat-value" id="totalDoctorsCount">0</h2>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon dark">
+            <i class="fa-solid fa-clipboard-check"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Completed Case Studies</span>
+            <h2 class="stat-value" id="totalSubmissionsCount">0</h2>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <i class="fa-solid fa-map-location-dot"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">States Represented</span>
+            <h2 class="stat-value" id="totalStatesCount">0</h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: User List DataTable -->
+      <section class="tab-pane active" id="userListTab">
+        <div class="table-card">
+          <div class="table-card-header">
+            <h2><i class="fa-solid fa-user-group"></i> Registered Users (<span id="userListBadgeCount">0</span>)</h2>
+            <span class="table-hint">Complete directory of registered doctors</span>
+          </div>
+
+          <div class="table-scroll-wrap">
+            <table id="userListTable" class="display responsive nowrap" style="width: 100%;">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Doctor Name</th>
+                  <th>Degree</th>
+                  <th>Mobile</th>
+                  <th>Email ID</th>
+                  <th>State &amp; City</th>
+                  <th>Registered On</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated dynamically via admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Case Responses DataTable -->
+      <section class="tab-pane" id="caseResponsesTab" style="display: none;">
+        <div class="table-card">
+          <div class="table-card-header">
+            <h2><i class="fa-solid fa-notes-medical"></i> Doctor-Wise Case Answers</h2>
+            <span class="table-hint">Click <strong>View Answers</strong> for full formatted Q&amp;A</span>
+          </div>
+
+          <div class="table-scroll-wrap">
+            <table id="doctorResponsesTable" class="display responsive nowrap" style="width: 100%;">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Doctor Name</th>
+                  <th>Degree</th>
+                  <th>Mobile</th>
+                  <th>Email ID</th>
+                  <th>State &amp; City</th>
+                  <th>Submitted On</th>
+                  <th>Responses</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated dynamically via admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Formatted Q&A Modal -->
+  <div class="success-banner" id="qaModal">
+    <div class="qa-modal">
+      <div class="qa-modal-header">
+        <div class="qa-doc-meta">
+          <h3 id="modalDocName">Dr. Name</h3>
+          <p id="modalDocSub">MBBS • Ahmedabad, Gujarat • +91 9876543210</p>
+        </div>
+        <button type="button" class="qa-close-icon" id="closeQaModalTop" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="qa-modal-body" id="qaModalBody">
+        <!-- Formatted Q1, Q2, Q3 cards injected via admin.js -->
+      </div>
+
+      <div class="qa-modal-footer">
+        <button type="button" class="btn-close-modal" id="closeQaModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- jQuery DataTables & Responsive Extension JS -->
+  <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+
+  <!-- SheetJS for Proper .xlsx Excel Export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- Admin JS -->
+  <script src="admin.js"></script>
+</body>
+</html>

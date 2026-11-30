@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Admin Login | Meyer Vitabiotics</title>
+
+  <!-- Google Fonts matching Logo Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Shared Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <main class="register-card login-card">
+      <!-- Centered Logo & Title Header -->
+      <header class="form-header">
+        <div class="logo-box">
+          <img
+            src="logo.png"
+            alt="Meyer Vitabiotics"
+            class="logo-img"
+            onerror="this.style.display='none'; document.getElementById('loginBrandFallback').style.display='flex';"
+          />
+          <div id="loginBrandFallback" class="brand-lockup" style="display: none;">
+            <span class="brand-omega">Ω</span>
+            <span class="brand-meyer">MEYER</span>
+            <span class="brand-divider"></span>
+            <span class="brand-sub">VITABIOTICS</span>
+          </div>
+        </div>
+
+        <div class="header-title-group">
+          <h1>Admin Portal Login</h1>
+          <p>Sign in to manage doctor registrations &amp; cases</p>
+        </div>
+      </header>
+
+      <!-- Admin Login Form -->
+      <form id="adminLoginForm" novalidate>
+        <div class="form-list login-fields">
+          <!-- Admin Email ID -->
+          <div class="form-group">
+            <label for="admin_email">Admin Email ID <span class="req">*</span></label>
+            <div class="input-wrapper">
+              <input
+                type="email"
+                id="admin_email"
+                name="admin_email"
+                class="form-control"
+                placeholder="admin@meyervitabiotics.com"
+                autocomplete="email"
+              />
+              <i class="fa-solid fa-envelope field-icon"></i>
+            </div>
+            <div class="error-slot"></div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="admin_password">Password <span class="req">*</span></label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="admin_password"
+                name="admin_password"
+                class="form-control password-input"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+              <i class="fa-solid fa-lock field-icon"></i>
+              <button type="button" class="toggle-password-btn" id="togglePassword" aria-label="Show Password">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <div class="error-slot"></div>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" class="btn-submit">
+            <span>Login to Dashboard</span>
+            <i class="fa-solid fa-right-to-bracket"></i>
+          </button>
+          <div class="footer-note">
+            <i class="fa-solid fa-shield-halved"></i> Authorized Meyer Vitabiotics Personnel Only
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <!-- jQuery & jQuery Validation Plugin -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+
+  <!-- Admin Login JS -->
+  <script src="admin-login.js"></script>
+</body>
+</html>
